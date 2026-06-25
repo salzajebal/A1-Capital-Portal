@@ -5,5 +5,6 @@ export const modules: ModuleMap = {
   "./components/mockups/a1-landing/DarkGold.tsx": () => import("../components/mockups/a1-landing/DarkGold.tsx"),
   "./components/mockups/a1-landing/Emerald.tsx": () => import("../components/mockups/a1-landing/Emerald.tsx"),
   "./components/mockups/a1-landing/MinimalWhite.tsx": () => import("../components/mockups/a1-landing/MinimalWhite.tsx"),
-  "./components/mockups/a1-landing/NavyBlue.tsx": () => import("../components/mockups/a1-landing/NavyBlue.tsx")
+  "./components/mockups/a1-landing/NavyBlue.tsx": () => import("../components/mockups/a1-landing/NavyBlue.tsx"),
+  "./components/mockups/a1-landing/WhiteEmerald.tsx": () => import("../components/mockups/a1-landing/WhiteEmerald.tsx")
 };

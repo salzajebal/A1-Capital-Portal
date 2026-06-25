@@ -25,17 +25,17 @@ type FormValues = z.infer<typeof formSchema>;
 function OXToggle({ label, value, onChange }: { label: string; value?: string; onChange: (v: string) => void }) {
   return (
     <div className="space-y-1.5">
-      <p className="text-gray-300 text-sm font-medium">{label}</p>
-      <div className="flex gap-2">
+      <p className="text-gray-700 text-xs font-semibold">{label}</p>
+      <div className="flex gap-1.5">
         {["O", "X"].map((opt) => (
           <button
             key={opt}
             type="button"
             onClick={() => onChange(opt)}
-            className={`flex-1 h-10 rounded-xl border text-sm font-bold transition-all ${
+            className={`flex-1 h-10 rounded-xl border text-sm font-black transition-all ${
               value === opt
-                ? "bg-emerald-500 border-emerald-500 text-black shadow-[0_0_10px_rgba(16,185,129,0.4)]"
-                : "bg-[#030a06] border-emerald-900 text-gray-400 hover:border-emerald-600/50 hover:text-white"
+                ? "bg-[#39ff14] border-[#39ff14] text-black shadow-[0_0_12px_rgba(57,255,20,0.35)]"
+                : "bg-gray-50 border-gray-200 text-gray-400 hover:border-[#39ff14]/50 hover:text-[#2ecc0e]"
             }`}
           >
             {opt}
@@ -65,14 +65,13 @@ export function ApplicationForm() {
     );
   };
 
-  const selectClass = "h-10 bg-[#030a06] border-emerald-900 text-white focus:ring-emerald-500/50 rounded-xl text-sm";
+  const inputClass = "h-11 bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-400 focus-visible:ring-[#39ff14]/30 focus-visible:border-[#39ff14] rounded-xl text-sm";
+  const selectTriggerClass = "h-11 bg-gray-50 border-gray-200 text-gray-900 focus:ring-[#39ff14]/30 rounded-xl text-sm";
 
   return (
-    <div className="w-full max-w-lg bg-emerald-950/60 backdrop-blur-xl border border-emerald-700/40 rounded-[2rem] p-8 shadow-[0_0_50px_-12px_rgba(16,185,129,0.25)] relative overflow-hidden">
-      <div className="text-center mb-6">
-        <h3 className="text-2xl font-bold text-white mb-1">안심 한도조회</h3>
-        <p className="text-emerald-400/80 text-sm">신용점수 하락 없이 안전하게 조회됩니다</p>
-      </div>
+    <div className="w-full max-w-xl bg-white rounded-3xl shadow-[0_8px_60px_rgba(0,0,0,0.10)] border border-gray-100 p-8 md:p-10">
+      {/* top accent line */}
+      <div className="w-full h-1.5 bg-gradient-to-r from-[#39ff14] to-[#22c55e] rounded-full mb-7" />
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -80,9 +79,9 @@ export function ApplicationForm() {
           {/* 성함 */}
           <FormField control={form.control} name="name" render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-gray-300 text-sm font-medium">성함</FormLabel>
+              <FormLabel className="text-gray-700 text-sm font-semibold">성함</FormLabel>
               <FormControl>
-                <Input placeholder="홍길동" className="h-10 bg-[#030a06] border-emerald-900 text-white placeholder:text-gray-600 focus-visible:ring-emerald-500/50 focus-visible:border-emerald-500 rounded-xl text-sm" {...field} />
+                <Input placeholder="홍길동" className={inputClass} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -92,19 +91,19 @@ export function ApplicationForm() {
           <div className="grid grid-cols-2 gap-3">
             <FormField control={form.control} name="phone" render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-gray-300 text-sm font-medium">연락처</FormLabel>
+                <FormLabel className="text-gray-700 text-sm font-semibold">연락처</FormLabel>
                 <FormControl>
-                  <Input placeholder="010-0000-0000" className="h-10 bg-[#030a06] border-emerald-900 text-white placeholder:text-gray-600 focus-visible:ring-emerald-500/50 focus-visible:border-emerald-500 rounded-xl text-sm" {...field} />
+                  <Input placeholder="010-0000-0000" className={inputClass} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )} />
             <FormField control={form.control} name="carrier" render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-gray-300 text-sm font-medium">통신사</FormLabel>
+                <FormLabel className="text-gray-700 text-sm font-semibold">통신사</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl><SelectTrigger className={selectClass}><SelectValue placeholder="선택" /></SelectTrigger></FormControl>
-                  <SelectContent className="bg-[#050f0a] border-emerald-900/50">
+                  <FormControl><SelectTrigger className={selectTriggerClass}><SelectValue placeholder="선택" /></SelectTrigger></FormControl>
+                  <SelectContent>
                     <SelectItem value="SKT">SKT</SelectItem>
                     <SelectItem value="KT">KT</SelectItem>
                     <SelectItem value="LGU+">LGU+</SelectItem>
@@ -122,10 +121,10 @@ export function ApplicationForm() {
           <div className="grid grid-cols-2 gap-3">
             <FormField control={form.control} name="age" render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-gray-300 text-sm font-medium">연령대</FormLabel>
+                <FormLabel className="text-gray-700 text-sm font-semibold">연령대</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl><SelectTrigger className={selectClass}><SelectValue placeholder="선택" /></SelectTrigger></FormControl>
-                  <SelectContent className="bg-[#050f0a] border-emerald-900/50">
+                  <FormControl><SelectTrigger className={selectTriggerClass}><SelectValue placeholder="선택" /></SelectTrigger></FormControl>
+                  <SelectContent>
                     <SelectItem value="20대">20대</SelectItem>
                     <SelectItem value="30대">30대</SelectItem>
                     <SelectItem value="40대">40대</SelectItem>
@@ -138,10 +137,10 @@ export function ApplicationForm() {
             )} />
             <FormField control={form.control} name="loanAmount" render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-gray-300 text-sm font-medium">희망 대출 금액</FormLabel>
+                <FormLabel className="text-gray-700 text-sm font-semibold">희망 대출 금액</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl><SelectTrigger className={selectClass}><SelectValue placeholder="선택" /></SelectTrigger></FormControl>
-                  <SelectContent className="bg-[#050f0a] border-emerald-900/50">
+                  <FormControl><SelectTrigger className={selectTriggerClass}><SelectValue placeholder="선택" /></SelectTrigger></FormControl>
+                  <SelectContent>
                     <SelectItem value="500만원 이하">500만원 이하</SelectItem>
                     <SelectItem value="500만원 이상">500만원 이상</SelectItem>
                   </SelectContent>
@@ -154,10 +153,10 @@ export function ApplicationForm() {
           {/* 소득 및 연체 상태 */}
           <FormField control={form.control} name="incomeStatus" render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-gray-300 text-sm font-medium">소득 및 연체 상태</FormLabel>
+              <FormLabel className="text-gray-700 text-sm font-semibold">소득 및 연체 상태</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
-                <FormControl><SelectTrigger className={selectClass}><SelectValue placeholder="현재 상황을 선택해주세요" /></SelectTrigger></FormControl>
-                <SelectContent className="bg-[#050f0a] border-emerald-900/50">
+                <FormControl><SelectTrigger className={selectTriggerClass}><SelectValue placeholder="현재 상황을 선택해주세요" /></SelectTrigger></FormControl>
+                <SelectContent>
                   <SelectItem value="직장 소득 있음">직장 소득 있음</SelectItem>
                   <SelectItem value="연체 중 (3개월 이상)">연체 중 (3개월 이상)</SelectItem>
                   <SelectItem value="연체 중 (연체 여부 미확정)">연체 중 (연체 여부 미확정)</SelectItem>
@@ -186,14 +185,14 @@ export function ApplicationForm() {
             <button
               type="submit"
               disabled={submitMutation.isPending}
-              className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-base shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_30px_rgba(16,185,129,0.55)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full h-13 py-3.5 rounded-xl bg-[#39ff14] hover:bg-[#55ff30] text-black font-black text-base shadow-[0_4px_20px_rgba(57,255,20,0.35)] hover:shadow-[0_6px_30px_rgba(57,255,20,0.5)] transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {submitMutation.isPending ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
-              상담 신청하기
+              상담 신청하기 →
             </button>
           </div>
 
-          <p className="text-xs text-center text-gray-600 flex items-center justify-center gap-1">
+          <p className="text-xs text-center text-gray-400 flex items-center justify-center gap-1">
             <Shield className="w-3 h-3" />
             입력하신 정보는 안전하게 암호화되어 전송됩니다.
           </p>
