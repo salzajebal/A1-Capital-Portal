@@ -45,38 +45,37 @@
 }
 
 :root {
-  /* Dark Gold Luxury */
-  --background: 0 0% 4%;       /* #0a0a0a */
+  /* Deep Emerald Luxury */
+  --background: 150 60% 3%;    /* #050f0a */
   --foreground: 0 0% 98%;
 
-  --card: 0 0% 6%;
+  --card: 150 50% 5%;
   --card-foreground: 0 0% 98%;
-  --card-border: 40 20% 18%;
+  --card-border: 152 40% 14%;
 
-  --popover: 0 0% 7%;
+  --popover: 150 50% 5%;
   --popover-foreground: 0 0% 98%;
-  --popover-border: 40 20% 18%;
+  --popover-border: 152 40% 14%;
 
-  /* Rich Gold — #c9a84c */
-  --primary: 43 52% 54%;
+  /* Emerald — #10b981 */
+  --primary: 160 84% 39%;
   --primary-foreground: 0 0% 4%;
 
-  /* Deep Muted Gold secondary */
-  --secondary: 43 30% 36%;     /* #7c6f3e */
+  --secondary: 160 60% 20%;
   --secondary-foreground: 0 0% 98%;
 
-  --muted: 0 0% 12%;
-  --muted-foreground: 0 0% 52%;
+  --muted: 150 30% 10%;
+  --muted-foreground: 150 10% 55%;
 
-  --accent: 43 52% 54%;
+  --accent: 160 84% 39%;
   --accent-foreground: 0 0% 4%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 40 15% 14%;
-  --input: 40 15% 14%;
-  --ring: 43 52% 54%;
+  --border: 152 30% 12%;
+  --input: 152 30% 12%;
+  --ring: 160 84% 39%;
 
   --radius: 0.5rem;
 }
@@ -89,4 +88,13 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
 }
