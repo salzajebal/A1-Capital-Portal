@@ -16,10 +16,7 @@ export default function Home() {
 
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl py-4 px-6 md:px-12 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#c9a84c] to-[#7c6f3e] flex items-center justify-center font-black text-black text-base tracking-tight shadow-[0_0_12px_rgba(201,168,76,0.4)]">
-            A1
-          </div>
+        <div className="flex items-center">
           <span className="text-xl font-bold tracking-tight text-[#c9a84c]">에이원캐피탈</span>
         </div>
         <div className="hidden md:flex items-center gap-8 text-sm text-white/70 font-medium">
@@ -315,10 +312,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-10">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#c9a84c] to-[#7c6f3e] flex items-center justify-center font-black text-black text-sm">
-                  A1
-                </div>
+              <div className="mb-4">
                 <span className="text-xl font-bold tracking-tight text-[#c9a84c]">에이원캐피탈</span>
               </div>
               <p className="text-gray-500 text-sm max-w-md leading-relaxed">
