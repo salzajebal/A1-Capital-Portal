@@ -12,7 +12,7 @@ export default function Home() {
       {/* ── NAVBAR ───────────────────────────────────────── */}
       <nav className="bg-black sticky top-0 z-50 px-6 h-16 flex items-center justify-between">
         <span className="text-white text-lg font-bold tracking-tight">
-          에이원캐피탈 <span className="text-[#39ff14]">👍</span>
+          에이원캐피탈
         </span>
         <button
           onClick={scrollToForm}
