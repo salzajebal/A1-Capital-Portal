@@ -14,16 +14,20 @@ router.post("/applications", async (req, res) => {
       return;
     }
 
-    const { name, phone, age, incomeStatus, loanAmount } = parsed.data;
+    const { name, phone, carrier, age, incomeStatus, loanAmount, basicLivelihood, fourInsurances, disabilityRegistered } = parsed.data;
 
     const [application] = await db
       .insert(applicationsTable)
       .values({
         name,
         phone,
+        carrier: carrier ?? null,
         age,
         incomeStatus,
         loanAmount,
+        basicLivelihood: basicLivelihood ?? null,
+        fourInsurances: fourInsurances ?? null,
+        disabilityRegistered: disabilityRegistered ?? null,
         status: "pending",
       })
       .returning();
@@ -32,9 +36,13 @@ router.post("/applications", async (req, res) => {
       id: application.id,
       name: application.name,
       phone: application.phone,
+      carrier: application.carrier,
       age: application.age,
       incomeStatus: application.incomeStatus,
       loanAmount: application.loanAmount,
+      basicLivelihood: application.basicLivelihood,
+      fourInsurances: application.fourInsurances,
+      disabilityRegistered: application.disabilityRegistered,
       status: application.status,
       createdAt: application.createdAt.toISOString(),
       updatedAt: application.updatedAt.toISOString(),

@@ -11,7 +11,15 @@ export interface ApplicationInput {
   name: string;
   /** @minLength 1 */
   phone: string;
+  /** @nullable */
+  carrier?: string | null;
   age: string;
   incomeStatus: string;
   loanAmount: string;
+  /** @nullable */
+  basicLivelihood?: string | null;
+  /** @nullable */
+  fourInsurances?: string | null;
+  /** @nullable */
+  disabilityRegistered?: string | null;
 }

@@ -26,18 +26,26 @@ export const HealthCheckResponse = zod.object({
 export const SubmitApplicationBody = zod.object({
   "name": zod.string().min(1),
   "phone": zod.string().min(1),
+  "carrier": zod.string().nullish(),
   "age": zod.string(),
   "incomeStatus": zod.string(),
-  "loanAmount": zod.string()
+  "loanAmount": zod.string(),
+  "basicLivelihood": zod.string().nullish(),
+  "fourInsurances": zod.string().nullish(),
+  "disabilityRegistered": zod.string().nullish()
 })
 
 export const SubmitApplicationResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "phone": zod.string(),
+  "carrier": zod.string().nullish(),
   "age": zod.string(),
   "incomeStatus": zod.string(),
   "loanAmount": zod.string(),
+  "basicLivelihood": zod.string().nullish(),
+  "fourInsurances": zod.string().nullish(),
+  "disabilityRegistered": zod.string().nullish(),
   "status": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -74,9 +82,13 @@ export const ListApplicationsResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "phone": zod.string(),
+  "carrier": zod.string().nullish(),
   "age": zod.string(),
   "incomeStatus": zod.string(),
   "loanAmount": zod.string(),
+  "basicLivelihood": zod.string().nullish(),
+  "fourInsurances": zod.string().nullish(),
+  "disabilityRegistered": zod.string().nullish(),
   "status": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -98,9 +110,13 @@ export const GetApplicationResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "phone": zod.string(),
+  "carrier": zod.string().nullish(),
   "age": zod.string(),
   "incomeStatus": zod.string(),
   "loanAmount": zod.string(),
+  "basicLivelihood": zod.string().nullish(),
+  "fourInsurances": zod.string().nullish(),
+  "disabilityRegistered": zod.string().nullish(),
   "status": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
@@ -122,9 +138,13 @@ export const UpdateApplicationStatusResponse = zod.object({
   "id": zod.number(),
   "name": zod.string(),
   "phone": zod.string(),
+  "carrier": zod.string().nullish(),
   "age": zod.string(),
   "incomeStatus": zod.string(),
   "loanAmount": zod.string(),
+  "basicLivelihood": zod.string().nullish(),
+  "fourInsurances": zod.string().nullish(),
+  "disabilityRegistered": zod.string().nullish(),
   "status": zod.string(),
   "createdAt": zod.string(),
   "updatedAt": zod.string()

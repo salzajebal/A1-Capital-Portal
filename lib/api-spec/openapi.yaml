@@ -327,12 +327,20 @@ components:
         phone:
           type: string
           minLength: 1
+        carrier:
+          type: ["string", "null"]
         age:
           type: string
         incomeStatus:
           type: string
         loanAmount:
           type: string
+        basicLivelihood:
+          type: ["string", "null"]
+        fourInsurances:
+          type: ["string", "null"]
+        disabilityRegistered:
+          type: ["string", "null"]
       required:
         - name
         - phone
@@ -349,12 +357,20 @@ components:
           type: string
         phone:
           type: string
+        carrier:
+          type: ["string", "null"]
         age:
           type: string
         incomeStatus:
           type: string
         loanAmount:
           type: string
+        basicLivelihood:
+          type: ["string", "null"]
+        fourInsurances:
+          type: ["string", "null"]
+        disabilityRegistered:
+          type: ["string", "null"]
         status:
           type: string
         createdAt:

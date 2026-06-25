@@ -11,9 +11,13 @@ import { Loader2, Shield } from "lucide-react";
 const formSchema = z.object({
   name: z.string().min(1, "성함을 입력해주세요."),
   phone: z.string().min(9, "올바른 연락처를 입력해주세요."),
+  carrier: z.string().optional(),
   age: z.string().min(1, "연령대를 선택해주세요."),
   incomeStatus: z.string().min(1, "소득 상태를 선택해주세요."),
   loanAmount: z.string().min(1, "대출 희망 금액을 선택해주세요."),
+  basicLivelihood: z.string().optional(),
+  fourInsurances: z.string().optional(),
+  disabilityRegistered: z.string().optional(),
 });
 
 export function ApplicationForm() {
@@ -22,12 +26,34 @@ export function ApplicationForm() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { name: "", phone: "", age: "", incomeStatus: "", loanAmount: "" },
+    defaultValues: {
+      name: "",
+      phone: "",
+      carrier: "",
+      age: "",
+      incomeStatus: "",
+      loanAmount: "",
+      basicLivelihood: "",
+      fourInsurances: "",
+      disabilityRegistered: "",
+    },
   });
 
   const onSubmit = (data: z.infer<typeof formSchema>) => {
     submitMutation.mutate(
-      { data },
+      {
+        data: {
+          name: data.name,
+          phone: data.phone,
+          carrier: data.carrier || null,
+          age: data.age,
+          incomeStatus: data.incomeStatus,
+          loanAmount: data.loanAmount,
+          basicLivelihood: data.basicLivelihood || null,
+          fourInsurances: data.fourInsurances || null,
+          disabilityRegistered: data.disabilityRegistered || null,
+        },
+      },
       {
         onSuccess: () => {
           toast({
@@ -49,11 +75,9 @@ export function ApplicationForm() {
 
   return (
     <div className="relative">
-      {/* Gold glow behind card */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#c9a84c]/20 to-transparent blur-3xl -z-10 rounded-[2rem]"></div>
 
       <div className="bg-black/40 border border-yellow-900/30 backdrop-blur-xl rounded-2xl p-8 shadow-2xl relative overflow-hidden">
-        {/* Gold top bar */}
         <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#c9a84c] via-[#e8c96a] to-[#7c6f3e]"></div>
 
         <div className="text-center mb-8">
@@ -63,6 +87,8 @@ export function ApplicationForm() {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+
+            {/* 성함 */}
             <FormField
               control={form.control}
               name="name"
@@ -81,6 +107,7 @@ export function ApplicationForm() {
               )}
             />
 
+            {/* 연락처 */}
             <FormField
               control={form.control}
               name="phone"
@@ -99,6 +126,34 @@ export function ApplicationForm() {
               )}
             />
 
+            {/* 통신사 */}
+            <FormField
+              control={form.control}
+              name="carrier"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-gray-300 text-sm font-medium">통신사</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 text-white focus:ring-[#c9a84c] rounded-lg">
+                        <SelectValue placeholder="통신사를 선택해주세요" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="bg-[#1a1a1a] border-yellow-900/30">
+                      <SelectItem value="SKT">SKT</SelectItem>
+                      <SelectItem value="KT">KT</SelectItem>
+                      <SelectItem value="LGU+">LGU+</SelectItem>
+                      <SelectItem value="알뜰폰(SKT)">알뜰폰 (SKT)</SelectItem>
+                      <SelectItem value="알뜰폰(KT)">알뜰폰 (KT)</SelectItem>
+                      <SelectItem value="알뜰폰(LGU+)">알뜰폰 (LGU+)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* 연령대 */}
             <FormField
               control={form.control}
               name="age"
@@ -124,6 +179,7 @@ export function ApplicationForm() {
               )}
             />
 
+            {/* 소득 및 연체 상태 */}
             <FormField
               control={form.control}
               name="incomeStatus"
@@ -149,6 +205,7 @@ export function ApplicationForm() {
               )}
             />
 
+            {/* 희망 대출 금액 — 500만원 기준 */}
             <FormField
               control={form.control}
               name="loanAmount"
@@ -162,8 +219,77 @@ export function ApplicationForm() {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-[#1a1a1a] border-yellow-900/30">
-                      <SelectItem value="100만원 이하 소액 대출">100만원 이하 소액 대출</SelectItem>
-                      <SelectItem value="100만원 이상 대출">100만원 이상 대출</SelectItem>
+                      <SelectItem value="500만원 이하">500만원 이하</SelectItem>
+                      <SelectItem value="500만원 이상">500만원 이상</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* 기초생활수급자 / 의료수급자 */}
+            <FormField
+              control={form.control}
+              name="basicLivelihood"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-gray-300 text-sm font-medium">기초생활수급자 또는 의료수급자</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 text-white focus:ring-[#c9a84c] rounded-lg">
+                        <SelectValue placeholder="해당 여부를 선택해주세요" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="bg-[#1a1a1a] border-yellow-900/30">
+                      <SelectItem value="O">O (해당)</SelectItem>
+                      <SelectItem value="X">X (미해당)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* 사대보험 */}
+            <FormField
+              control={form.control}
+              name="fourInsurances"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-gray-300 text-sm font-medium">사대보험</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 text-white focus:ring-[#c9a84c] rounded-lg">
+                        <SelectValue placeholder="해당 여부를 선택해주세요" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="bg-[#1a1a1a] border-yellow-900/30">
+                      <SelectItem value="O">O (가입)</SelectItem>
+                      <SelectItem value="X">X (미가입)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* 장애인 등록여부 */}
+            <FormField
+              control={form.control}
+              name="disabilityRegistered"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-gray-300 text-sm font-medium">장애인 등록여부</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-12 bg-white/5 border-white/10 text-white focus:ring-[#c9a84c] rounded-lg">
+                        <SelectValue placeholder="해당 여부를 선택해주세요" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="bg-[#1a1a1a] border-yellow-900/30">
+                      <SelectItem value="O">O (등록)</SelectItem>
+                      <SelectItem value="X">X (미등록)</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />

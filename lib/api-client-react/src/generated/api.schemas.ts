@@ -23,18 +23,34 @@ export interface ApplicationInput {
   name: string;
   /** @minLength 1 */
   phone: string;
+  /** @nullable */
+  carrier?: string | null;
   age: string;
   incomeStatus: string;
   loanAmount: string;
+  /** @nullable */
+  basicLivelihood?: string | null;
+  /** @nullable */
+  fourInsurances?: string | null;
+  /** @nullable */
+  disabilityRegistered?: string | null;
 }
 
 export interface Application {
   id: number;
   name: string;
   phone: string;
+  /** @nullable */
+  carrier?: string | null;
   age: string;
   incomeStatus: string;
   loanAmount: string;
+  /** @nullable */
+  basicLivelihood?: string | null;
+  /** @nullable */
+  fourInsurances?: string | null;
+  /** @nullable */
+  disabilityRegistered?: string | null;
   status: string;
   createdAt: string;
   updatedAt: string;
