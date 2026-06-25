@@ -252,9 +252,13 @@ export default function AdminPage() {
                         <TableHead>신청일시</TableHead>
                         <TableHead>성함</TableHead>
                         <TableHead>연락처</TableHead>
+                        <TableHead>통신사</TableHead>
                         <TableHead>연령대</TableHead>
                         <TableHead>소득 상태</TableHead>
                         <TableHead>대출 금액</TableHead>
+                        <TableHead>기초/의료수급자</TableHead>
+                        <TableHead>사대보험</TableHead>
+                        <TableHead>장애인 등록</TableHead>
                         <TableHead>상태</TableHead>
                         <TableHead className="text-right">관리</TableHead>
                       </TableRow>
@@ -280,9 +284,13 @@ export default function AdminPage() {
                             </TableCell>
                             <TableCell className="font-medium">{app.name}</TableCell>
                             <TableCell>{app.phone}</TableCell>
+                            <TableCell>{app.carrier ?? "-"}</TableCell>
                             <TableCell>{app.age}</TableCell>
                             <TableCell className="max-w-[150px] truncate" title={app.incomeStatus}>{app.incomeStatus}</TableCell>
                             <TableCell>{app.loanAmount}</TableCell>
+                            <TableCell className="text-center">{app.basicLivelihood ?? "-"}</TableCell>
+                            <TableCell className="text-center">{app.fourInsurances ?? "-"}</TableCell>
+                            <TableCell className="text-center">{app.disabilityRegistered ?? "-"}</TableCell>
                             <TableCell>
                               <Select 
                                 value={app.status} 
