@@ -45,38 +45,38 @@
 }
 
 :root {
-  /* Midnight Luxury - Default is dark */
-  --background: 220 30% 6%; /* #0B0E14 */
+  /* Dark Gold Luxury */
+  --background: 0 0% 4%;       /* #0a0a0a */
   --foreground: 0 0% 98%;
 
-  --card: 220 30% 8%;
+  --card: 0 0% 6%;
   --card-foreground: 0 0% 98%;
-  --card-border: 220 20% 15%;
+  --card-border: 40 20% 18%;
 
-  --popover: 220 30% 8%;
+  --popover: 0 0% 7%;
   --popover-foreground: 0 0% 98%;
-  --popover-border: 220 20% 15%;
+  --popover-border: 40 20% 18%;
 
-  /* Gold Accent */
-  --primary: 43 74% 66%; /* #D4AF37 */
-  --primary-foreground: 220 30% 6%;
+  /* Rich Gold — #c9a84c */
+  --primary: 43 52% 54%;
+  --primary-foreground: 0 0% 4%;
 
-  /* Deep Emerald Secondary */
-  --secondary: 171 100% 17%; /* #00594C */
+  /* Deep Muted Gold secondary */
+  --secondary: 43 30% 36%;     /* #7c6f3e */
   --secondary-foreground: 0 0% 98%;
 
-  --muted: 220 20% 15%;
-  --muted-foreground: 220 10% 60%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 52%;
 
-  --accent: 43 74% 66%;
-  --accent-foreground: 220 30% 6%;
+  --accent: 43 52% 54%;
+  --accent-foreground: 0 0% 4%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 220 20% 15%;
-  --input: 220 20% 15%;
-  --ring: 43 74% 66%;
+  --border: 40 15% 14%;
+  --input: 40 15% 14%;
+  --ring: 43 52% 54%;
 
   --radius: 0.5rem;
 }
