@@ -1,20 +1,42 @@
-// Export your models here. Add one export per file
-// export * from "./posts";
-//
-// Each model/table should ideally be split into different files.
-// Each model/table should define a Drizzle table, insert schema, and types:
-//
-//   import { pgTable, text, serial } from "drizzle-orm/pg-core";
-//   import { createInsertSchema } from "drizzle-zod";
-//   import { z } from "zod/v4";
-//
-//   export const postsTable = pgTable("posts", {
-//     id: serial("id").primaryKey(),
-//     title: text("title").notNull(),
-//   });
-//
-//   export const insertPostSchema = createInsertSchema(postsTable).omit({ id: true });
-//   export type InsertPost = z.infer<typeof insertPostSchema>;
-//   export type Post = typeof postsTable.$inferSelect;
+import { pgTable, text, serial, timestamp, boolean, integer } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod/v4";
 
-export {}
+export const applicationsTable = pgTable("applications", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(),
+  age: text("age").notNull(),
+  incomeStatus: text("income_status").notNull(),
+  loanAmount: text("loan_amount").notNull(),
+  status: text("status").notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertApplicationSchema = createInsertSchema(applicationsTable).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  status: true,
+});
+export type InsertApplication = z.infer<typeof insertApplicationSchema>;
+export type Application = typeof applicationsTable.$inferSelect;
+
+export const telegramSettingsTable = pgTable("telegram_settings", {
+  id: serial("id").primaryKey(),
+  botToken: text("bot_token"),
+  chatId: text("chat_id"),
+  enabled: boolean("enabled").notNull().default(false),
+  botUsername: text("bot_username"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export type TelegramSettings = typeof telegramSettingsTable.$inferSelect;
+
+export const adminSettingsTable = pgTable("admin_settings", {
+  id: serial("id").primaryKey(),
+  key: text("key").notNull().unique(),
+  value: text("value").notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "에이원캐피탈"
+version = "1.0.0"
+id = "artifacts/a1capital"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21424
+
+[services.development]
+run = "pnpm --filter @workspace/a1capital run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/a1capital", "run", "build" ]
+publicDir = "artifacts/a1capital/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21424"
+BASE_PATH = "/"
