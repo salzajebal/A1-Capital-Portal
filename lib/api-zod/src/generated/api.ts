@@ -56,6 +56,7 @@ export const SubmitApplicationResponse = zod.object({
  * @summary Admin login
  */
 export const AdminLoginBody = zod.object({
+  "id": zod.string(),
   "password": zod.string()
 })
 

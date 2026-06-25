@@ -4,7 +4,8 @@ import { AdminLoginBody } from "@workspace/api-zod";
 
 const router = Router();
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+const ADMIN_ID = process.env.ADMIN_ID || "admin";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "dlqnwls098";
 
 router.post("/admin/login", async (req, res) => {
   try {
@@ -14,8 +15,8 @@ router.post("/admin/login", async (req, res) => {
       return;
     }
 
-    if (parsed.data.password !== ADMIN_PASSWORD) {
-      res.status(401).json({ error: "비밀번호가 올바르지 않습니다" });
+    if (parsed.data.id !== ADMIN_ID || parsed.data.password !== ADMIN_PASSWORD) {
+      res.status(401).json({ error: "아이디 또는 비밀번호가 올바르지 않습니다" });
       return;
     }
 

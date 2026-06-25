@@ -21,6 +21,7 @@ import { Loader2, ShieldCheck, Users, Clock, CheckCircle, XCircle, Trash2 } from
 import { TelegramSettings } from "@/components/telegram-settings";
 
 const loginSchema = z.object({
+  id: z.string().min(1, "아이디를 입력해주세요."),
   password: z.string().min(1, "비밀번호를 입력해주세요."),
 });
 
@@ -33,7 +34,7 @@ export default function AdminPage() {
   
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { password: "" },
+    defaultValues: { id: "", password: "" },
   });
 
   const onLogin = (data: z.infer<typeof loginSchema>) => {
@@ -133,7 +134,20 @@ export default function AdminPage() {
           </CardHeader>
           <CardContent>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onLogin)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onLogin)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="id"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>아이디</FormLabel>
+                      <FormControl>
+                        <Input type="text" placeholder="아이디 입력" className="bg-background/50 border-white/10" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <FormField
                   control={form.control}
                   name="password"
@@ -147,7 +161,7 @@ export default function AdminPage() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" className="w-full" disabled={loginMutation.isPending}>
+                <Button type="submit" className="w-full mt-2" disabled={loginMutation.isPending}>
                   {loginMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                   로그인
                 </Button>
