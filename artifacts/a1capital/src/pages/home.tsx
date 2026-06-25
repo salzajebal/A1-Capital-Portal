@@ -305,20 +305,31 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/10 bg-background pt-16 pb-8">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-10">
             <div>
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-3">
                 <Building2 className="w-6 h-6 text-primary" />
                 <span className="text-2xl font-bold font-serif tracking-widest text-primary">A1 CAPITAL</span>
               </div>
-              <p className="text-muted-foreground text-sm max-w-md">
-                고객의 신뢰를 바탕으로 성장하는 프리미엄 금융 컨설팅 기업입니다. 투명하고 정직한 절차로 고객님의 금융 고민을 해결해 드립니다.
+              <p className="text-muted-foreground text-sm max-w-md leading-relaxed">
+                고객의 신뢰를 바탕으로 성장하는 프리미엄 금융 컨설팅 기업입니다.<br/>
+                투명하고 정직한 절차로 고객님의 금융 고민을 해결해 드립니다.
+              </p>
+            </div>
+            <div className="text-sm text-muted-foreground/70 space-y-1.5 leading-relaxed">
+              <p><span className="text-muted-foreground/40 mr-2">상호명</span>(주)에이원대부캐피탈</p>
+              <p><span className="text-muted-foreground/40 mr-2">대표자</span>주환관</p>
+              <p><span className="text-muted-foreground/40 mr-2">법인등록번호</span>110111-2546137</p>
+              <p><span className="text-muted-foreground/40 mr-2">소재지</span>서울특별시 강남구 테헤란로 409, 5,6층 (삼성동, 동신빌딩)</p>
+              <p><span className="text-muted-foreground/40 mr-2">등록증 번호</span>2016-금감원-0013(대부업)</p>
+              <p><span className="text-muted-foreground/40 mr-2">전화번호</span>
+                <a href="tel:010-7632-8750" className="text-primary hover:underline">010-7632-8750</a>
               </p>
             </div>
           </div>
           
-          <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground/60">
-            <p>© 2025 A1 Capital. All rights reserved.</p>
+          <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground/50">
+            <p>© 2025 (주)에이원대부캐피탈. All rights reserved.</p>
             <div className="flex gap-4">
               <a href="#" className="hover:text-primary transition-colors">이용약관</a>
               <a href="#" className="hover:text-primary transition-colors">개인정보처리방침</a>
