@@ -206,7 +206,7 @@ export default function Home() {
               <p><span className="text-gray-700 mr-2">소재지</span>서울특별시 강남구 테헤란로 409, 5,6층</p>
               <p>
                 <span className="text-gray-700 mr-2">전화</span>
-                <a href="tel:010-7632-8750" className="text-[#39ff14] hover:underline">010-7632-8750</a>
+                <a href="tel:010-8487-6327" className="text-[#39ff14] hover:underline">010-8487-6327</a>
               </p>
             </div>
           </div>
